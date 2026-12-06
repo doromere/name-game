@@ -1,0 +1,70 @@
+{
+  "name": "name-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Сетевая образовательная викторина Своя игра",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "tsc -b && vite build",
+    "start": "node server/index.js --production",
+    "test": "node --test tests/*.test.js",
+    "desktop": "npm run build && electron .",
+    "pack:win": "npm run build && electron-builder --win nsis",
+    "pack:linux": "npm run build && electron-builder --linux AppImage rpm",
+    "format": "prettier --write src server tests electron *.json *.js README.md",
+    "format:check": "prettier --check src server tests electron *.json *.js README.md",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.5",
+    "prettier": "^3.8.1"
+  },
+  "build": {
+    "appId": "ru.svoyaprogramma.quiz",
+    "productName": "Своя игра",
+    "files": [
+      "dist/**/*",
+      "server/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "rpm"
+      ],
+      "category": "Education",
+      "maintainer": "Name Game"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}
